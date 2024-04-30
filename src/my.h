@@ -34,6 +34,7 @@ typedef struct arg_s {
     list_t *head;
 } arg_t;
 
+list_t *reverse_list(arg_t *all);
 char **my_str_to_arr(char const *str, char *sep);
 int my_atoi(const char *str);
 char **my_str_to_word_array(char const *str);
