@@ -46,8 +46,8 @@ static int *pizza(int *tab_pizza)
     tab_pizza[0] = 5;
     tab_pizza[1] = 1;
     tab_pizza[2] = 3;
-    tab_pizza[3] = 8;
-    tab_pizza[4] = 0;
+    tab_pizza[3] = 0;
+    tab_pizza[4] = 8;
     tab_pizza[5] = 8;
     tab_pizza[6] = 4;
     tab_pizza[7] = 3;
@@ -61,7 +61,8 @@ int my_pizza(arg_t *ALL)
     int *tab_pizza = malloc(sizeof(int) * 50);
 
     tab_pizza = pizza(tab_pizza);
-    test_ingrediant(tab_pizza, ALL, 1);
+    if (test_ingrediant(tab_pizza, ALL, 1) == 84)
+        return 84;
     if (ALL->head == NULL) {
         return 84;
     }
@@ -83,8 +84,8 @@ static int *pasta(int *tab_pasta)
     tab_pasta[3] = 2;
     tab_pasta[4] = 6;
     tab_pasta[5] = 0;
-    tab_pasta[6] = 3;
-    tab_pasta[7] = 4;
+    tab_pasta[6] = 4;
+    tab_pasta[7] = 3;
     return tab_pasta;
 }
 
@@ -95,7 +96,8 @@ int my_pasta(arg_t *ALL)
     int *tab_pasta = malloc(sizeof(int) * 50);
 
     tab_pasta = pasta(tab_pasta);
-    test_ingrediant(tab_pasta, ALL, 2);
+    if (test_ingrediant(tab_pasta, ALL, 2) == 84)
+        return 84;
     if (ALL->head == NULL) {
         return 84;
     }
