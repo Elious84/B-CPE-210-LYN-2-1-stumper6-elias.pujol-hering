@@ -1,9 +1,10 @@
 /*
 ** EPITECH PROJECT, 2024
-** B-CPE-210-LYN-2-1-stumper3-elias.pujol-hering
+** B-CPE-210-LYN-2-1-stumper6-elias.pujol-hering
 ** File description:
-** main
+** initialize_save.c
 */
+
 #include "my.h"
 
 list_t *get_nodes(char *str, int nb)

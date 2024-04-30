@@ -1,8 +1,8 @@
 /*
-** EPITECH PROJECT,2024
-** B-CPE-210-LYN-2-1-stumper4-elias.pujol-hering
+** EPITECH PROJECT, 2024
+** B-CPE-210-LYN-2-1-stumper6-elias.pujol-hering
 ** File description:
-** make
+** make.c
 */
 
 #include "my.h"
