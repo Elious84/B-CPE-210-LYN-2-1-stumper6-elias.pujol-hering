@@ -1,0 +1,6 @@
+fridge
+*.o
+*.a
+coding-style-report.log
+obj
+.save
