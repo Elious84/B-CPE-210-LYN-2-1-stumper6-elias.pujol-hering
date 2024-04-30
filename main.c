@@ -30,23 +30,25 @@ int parsing(arg_t *ALL, char **tab)
 
 int main(void)
 {
-    arg_t ALL;
+    arg_t *ALL;
+    ALL = malloc(sizeof(arg_t));
     char **tab;
     size_t size;
     ssize_t intput;
 
-    ALL.head = NULL;
-    save_file(&ALL);
+    ALL->head = NULL;
+    save_file(ALL);
     while (1) {
-        intput = getline(&ALL.str, &size, stdin);
+        intput = getline(&ALL->str, &size, stdin);
         if (intput == -1) {
-            return exit_file(&ALL);
+            return exit_file(ALL);
             break;
         }
-        if (intput > 0 && ALL.str[intput - 1] == '\n')
-            ALL.str[intput - 1] = '\0';
-        tab = my_str_to_word_array(ALL.str);
-        parsing(&ALL, tab);
+        if (intput > 0 && ALL->str[intput - 1] == '\n')
+            ALL->str[intput - 1] = '\0';
+        tab = my_str_to_word_array(ALL->str);
+        parsing(ALL, tab);
     }
+    free(ALL);
     return 0;
 }
