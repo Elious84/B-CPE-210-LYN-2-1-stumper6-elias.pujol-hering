@@ -51,5 +51,6 @@ char *int_in_str(int nb);
 int exit_file(arg_t *ALL);
 void my_put_in_fd(char const *str, int fd);
 int make(arg_t *ALL, char **tab);
+int save_file(arg_t *ALL);
 
 #endif /* !MY_H_ */

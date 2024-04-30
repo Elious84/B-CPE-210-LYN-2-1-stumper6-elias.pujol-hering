@@ -10,7 +10,6 @@
 char *reverse_str(char *str, int start, int end)
 {
     char temp;
-    int i = end;
 
     while (start < end) {
         temp = str[start];
