@@ -36,8 +36,7 @@ int main(void)
     ssize_t intput;
 
     ALL.head = NULL;
-    
-    initialize(&ALL);
+    save_file(&ALL);
     while (1) {
         intput = getline(&ALL.str, &size, stdin);
         if (intput == -1) {

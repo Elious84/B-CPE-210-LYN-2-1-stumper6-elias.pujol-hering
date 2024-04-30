@@ -6,7 +6,12 @@
 */
 #include "my.h"
 
-list_t *get_node(char *str)
+char **parser_save(char **tab)
+{
+    return NULL;
+}
+
+list_t *get_nodes(char *str)
 {
     list_t *newnode = malloc(sizeof(list_t));
 
@@ -15,22 +20,25 @@ list_t *get_node(char *str)
     return newnode;
 }
 
-void put_list(arg_t *ALL, char **tab)
+void put_lists(arg_t *ALL, char **tab)
 {
     list_t *tmp = malloc(sizeof(list_t *));
 
     for (int i = 0; tab[i]; i++) {
-        tmp = get_node(tab[i]);
+        tmp = get_nodes(tab[i]);
         tmp->next = ALL->head;
         ALL->head = tmp;
     }
 }
 
-void initialize(arg_t *ALL)
+void initialize_save(arg_t *ALL, char **tab)
 {
+    int fd;
     char *str;
-
+    char **value = parser_save();
+    
     str = "cheese ham pepper olive pasta onion dough tomato";
     ALL->ingredient = my_str_to_word_array(str);
-    put_list(ALL, ALL->ingredient);
+    put_lists(ALL, ALL->ingredient);
+    return 0;
 }

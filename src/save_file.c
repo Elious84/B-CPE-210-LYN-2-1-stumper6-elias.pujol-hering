@@ -13,8 +13,10 @@ int save_file(arg_t *ALL)
     char **tab;
 
     fd = open(".save", O_RDWR);
-    if (fd == -1)
-        return 1;
+    if (fd == -1) {
+        initialize(ALL);
+        return 0;
+    }
     read(fd, data, 200);
     tab = my_str_to_word_array(data);
     initialize_save(ALL, tab);

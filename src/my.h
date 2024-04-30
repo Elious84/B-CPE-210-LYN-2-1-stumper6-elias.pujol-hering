@@ -43,6 +43,7 @@ char *my_strcat(char *dest, const char *src);
 int my_getnbr(char const *str);
 int disp(arg_t *ALL);
 void initialize(arg_t *ALL);
+void initialize_save(arg_t *ALL, char **tab);
 int add(arg_t *ALL, char **tab);
 char *int_in_str(int nb);
 int exit_file(arg_t *ALL);
