@@ -43,11 +43,11 @@ int add(arg_t *ALL, char **tab)
 
     nb = my_atoi(tab[2]);
     if (nb == 1) {
-        printf("%s: Not a Number\n", tab[2]);
+        fprintf(stderr, "%s: Not a Number\n", tab[2]);
         return 84;
     }
     if (check_name(ALL, tab[1]) == 1) {
-        printf("\'%s\': Invalid operation\n", ALL->str);
+        fprintf(stderr, "\'%s\': Invalid operation\n", ALL->str);
         return 84;
     }
     added(ALL, tab[1], nb);

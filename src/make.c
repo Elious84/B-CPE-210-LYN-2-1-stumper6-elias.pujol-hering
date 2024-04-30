@@ -10,11 +10,11 @@
 int print_error(list_t *headcpy, int ing, int p)
 {
     if (ing <= 0 && p == 1) {
-        printf("\'make pizza\': not enough %s\n", headcpy->ingredient);
+        fprintf(stderr, "\'make pizza\': not enough %s\n", headcpy->ingredient);
         return 84;
     }
     if (ing <= 0 && p == 2) {
-        printf("\'make pasta\': not enough %s\n", headcpy->ingredient);
+        fprintf(stderr, "\'make pasta\': not enough %s\n", headcpy->ingredient);
         return 84;
     }
     return 0;
@@ -120,6 +120,6 @@ int make(arg_t *ALL, char **tab)
     if (my_strcomp(tab[1], "pasta") == 0) {
         return my_pasta(ALL);
     }
-    printf("\'%s\': meal unknown\n", tab[1]);
+    fprintf(stderr, "\'%s\': meal unknown\n", tab[1]);
     return 0;
 }

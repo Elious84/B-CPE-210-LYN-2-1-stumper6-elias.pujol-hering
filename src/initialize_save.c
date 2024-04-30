@@ -47,9 +47,6 @@ void initialize_save(arg_t *ALL, char **tab)
 
     for (; tab[tab_nb]; tab_nb++);
     tab_nb--;
-    if (tab == NULL) {
-        printf("tab is null\n");
-    }
     str = "cheese ham pepper olive pasta onion dough tomato";
     ALL->ingredient = my_str_to_word_array(str);
     put_lists(ALL, tab, tab_nb);
