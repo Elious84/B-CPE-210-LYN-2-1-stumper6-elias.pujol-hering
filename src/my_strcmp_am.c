@@ -13,13 +13,13 @@ int my_strcmp_am(char *s1, char *s2)
     int nbr = my_strlen(s1);
 
     for (int i = 0; s1[i] != '\0'; i++) {
-        if (s1[i] == s2[i] && s2[nbr] == '=') {
+        if (s1[i] == s2[i] && s2[nbr] == s1[i]) {
             lettre++;
         }
     }
     if (lettre == nbr) {
-        return 0;
-    } else {
         return 1;
+    } else {
+        return 0;
     }
 }

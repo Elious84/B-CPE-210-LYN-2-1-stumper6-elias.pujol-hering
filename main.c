@@ -24,7 +24,7 @@ int parsing(arg_t *ALL, char **tab)
     if (my_strcomp(tab[0], "exit") == 0 && i == 1) {
         return exit_file(ALL);
     }
-    printf("\'%s\': Invalid Operation\n", ALL->str);
+    printf("\'%s\': Invalid operation\n", ALL->str);
     return 0;
 }
 

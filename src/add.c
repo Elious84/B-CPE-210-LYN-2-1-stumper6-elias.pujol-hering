@@ -47,7 +47,7 @@ int add(arg_t *ALL, char **tab)
         return 84;
     }
     if (check_name(ALL, tab[1]) == 1) {
-        printf("\'%s\': Invalid Operation\n", ALL->str);
+        printf("\'%s\': Invalid operation\n", ALL->str);
         return 84;
     }
     added(ALL, tab[1], nb);

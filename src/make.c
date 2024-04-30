@@ -72,6 +72,7 @@ int my_pizza(arg_t *ALL)
         ingrediant++;
         headcpy = headcpy->next;
     }
+    free(tab_pizza);
     return 0;
 }
 
@@ -107,6 +108,7 @@ int my_pasta(arg_t *ALL)
         ingrediant++;
         headcpy = headcpy->next;
     }
+    free(tab_pasta);
     return 0;
 }
 
