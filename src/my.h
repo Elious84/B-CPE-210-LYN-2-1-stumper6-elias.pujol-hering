@@ -34,8 +34,10 @@ typedef struct arg_s {
     list_t *head;
 } arg_t;
 
+char *my_strncpy(char *dest, char const *src, int n);
+char *my_strndup(char *str, int n);
 list_t *reverse_list(arg_t *all);
-char **my_str_to_arr(char const *str, char *sep);
+char **my_str_to_arr(char *str, char sep);
 int my_atoi(const char *str);
 char **my_str_to_word_array(char const *str);
 int my_strcmp_am(char *s1, char *s2);
@@ -49,7 +51,7 @@ void initialize_save(arg_t *ALL, char **tab);
 int add(arg_t *ALL, char **tab);
 char *int_in_str(int nb);
 int exit_file(arg_t *ALL);
-void my_put_in_fd(char const *str, int fd);
+void my_put_in_fd(char *str, int fd);
 int make(arg_t *ALL, char **tab);
 int save_file(arg_t *ALL);
 

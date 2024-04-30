@@ -7,24 +7,43 @@
 
 #include "my.h"
 
-char **my_str_to_arr(char const *str, char *sep)
+int get_word_len(char *str, char sep)
 {
-    char **tab = NULL;
-    char *copy = NULL;
-    char *token = NULL;
-    int count = 0;
+    int i = 0;
 
-    if (str == NULL || sep == NULL)
+    for (; str[i] && str[i] != sep; i++);
+    return i;
+}
+
+int get_nb_word(char *str, char sep)
+{
+    int nb_word = 0;
+
+    for (int i = 0; str[i]; i++)
+        if (str[i] != sep) {
+            nb_word++;
+            i += get_word_len(str + i, sep);
+        }
+    return nb_word;
+}
+
+char **my_str_to_arr(char *str, char sep)
+{
+    int word_idx = 0;
+    int word_len = 0;
+    char **tab = NULL;
+
+    if (!str || !sep)
         return NULL;
-    copy = strdup(str);
-    token = strtok(copy, sep);
-    while (token) {
-        tab = realloc(tab, (count + 2) * sizeof(char *));
-        tab[count] = strdup(token);
-        count++;
-        token = strtok(NULL, sep);
-    }
-    tab[count] = NULL;
-    free(copy);
+    tab = malloc(sizeof(char *) * (get_nb_word(str, sep) + 1));
+    for (int i = 0; str[i]; i++)
+        if (str[i] != sep) {
+            word_len = get_word_len(str + i, sep);
+            tab[word_idx] = my_strndup(str + i, word_len);
+            tab[word_idx][word_len] = '\0';
+            i += word_len;
+            word_idx++;
+        }
+    tab[word_idx] = NULL;
     return tab;
 }

@@ -6,9 +6,9 @@
 */
 #include "my.h"
 
-void my_put_in_fd(char const *str, int fd)
+void my_put_in_fd(char *str, int fd)
 {
-    for (int i = 0; str[i]; i++) {
+    for (int i = 0; str[i] != '\0'; i++) {
         write(fd, &str[i], 1);
     }
 }

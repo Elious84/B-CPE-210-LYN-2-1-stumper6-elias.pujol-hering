@@ -21,7 +21,7 @@ int save_file(arg_t *ALL)
     }
     data = malloc(sizeof(char) * sb.st_size);
     read(fd, data, sb.st_size);
-    tab = my_str_to_arr(data, "\n");
+    tab = my_str_to_arr(data, '\n');
     initialize_save(ALL, tab);
     return 0;
 }

@@ -30,8 +30,7 @@ int parsing(arg_t *ALL, char **tab)
 
 int main(void)
 {
-    arg_t *ALL;
-    ALL = malloc(sizeof(arg_t));
+    arg_t *ALL = malloc(sizeof(arg_t));
     char **tab;
     size_t size;
     ssize_t intput;
