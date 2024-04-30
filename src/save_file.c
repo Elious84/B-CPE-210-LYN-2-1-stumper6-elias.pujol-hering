@@ -8,17 +8,20 @@
 
 int save_file(arg_t *ALL)
 {
+    struct stat sb;
     int fd;
-    char *data = NULL;
+    char *data;
     char **tab;
 
+    stat(".save", &sb);
     fd = open(".save", O_RDWR);
     if (fd == -1) {
         initialize(ALL);
         return 0;
     }
-    read(fd, data, 200);
-    tab = my_str_to_word_array(data);
+    data = malloc(sizeof(char) * sb.st_size);
+    read(fd, data, sb.st_size);
+    tab = my_str_to_arr(data, "\n");
     initialize_save(ALL, tab);
     return 0;
 }

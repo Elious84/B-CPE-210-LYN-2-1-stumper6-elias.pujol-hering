@@ -22,7 +22,7 @@ void write_fridge_data(arg_t *ALL)
         my_put_in_fd(headcpy->ingredient, fd);
         my_put_in_fd(" = ", fd);
         my_put_in_fd(nb, fd);
-        my_put_in_fd("\n",fd);
+        my_put_in_fd("\n", fd);
         headcpy = headcpy->next;
     }
     close(fd);

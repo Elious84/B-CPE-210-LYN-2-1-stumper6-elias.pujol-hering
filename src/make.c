@@ -4,29 +4,36 @@
 ** File description:
 ** make
 */
+
 #include "my.h"
+
+int print_error(list_t *headcpy, int ing, int p)
+{
+    if (ing <= 0 && p == 1) {
+        printf("\'make pizza\': not enough %s\n", headcpy->ingredient);
+        return 84;
+    }
+    if (ing <= 0 && p == 2) {
+        printf("\'make pasta\': not enough %s\n", headcpy->ingredient);
+        return 84;
+    }
+    return 0;
+}
 
 int test_ingrediant(int *tab, arg_t *ALL, int p)
 {
     int ing = 0;
     int ingrediant = 0;
     list_t *headcpy = NULL;
-    if (ALL->head == NULL) {
-        return 84;
-    }
 
+    if (ALL->head == NULL)
+        return 84;
     headcpy = ALL->head;
     while (headcpy != NULL) {
         ing = headcpy->quantity;
         ing -= tab[ingrediant];
-        if (ing <= 0 && p == 1) {
-            printf("\'make pizza\': not enough %s\n", headcpy->ingredient);
+        if (print_error(headcpy, ing, p) != 0)
             return 84;
-        }
-        if (ing <= 0 && p == 2) {
-            printf("\'make pasta\' : not enough %s\n", headcpy->ingredient);
-            return 84;
-        }
         ing = 0;
         headcpy = headcpy->next;
     }
