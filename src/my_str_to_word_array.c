@@ -15,7 +15,7 @@ int charact(char letter)
 {
     if (letter == ' ') {
         return 1;
-a    } else {
+    } else {
         return 0;
     }
 }
