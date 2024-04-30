@@ -6,26 +6,23 @@
 */
 #include "my.h"
 
-char **parser_save(char **tab)
-{
-    return NULL;
-}
-
-list_t *get_nodes(char *str)
+list_t *get_nodes(char *str, int nb)
 {
     list_t *newnode = malloc(sizeof(list_t));
 
     newnode->ingredient = str;
-    newnode->quantity = 50;
+    newnode->quantity = nb;
     return newnode;
 }
 
 void put_lists(arg_t *ALL, char **tab)
 {
     list_t *tmp = malloc(sizeof(list_t *));
+    int nb = 0;
 
     for (int i = 0; tab[i]; i++) {
-        tmp = get_nodes(tab[i]);
+        nb = my_atoi(tab[i]);
+        tmp = get_nodes(ALL->ingredient[i], nb);
         tmp->next = ALL->head;
         ALL->head = tmp;
     }
@@ -33,12 +30,9 @@ void put_lists(arg_t *ALL, char **tab)
 
 void initialize_save(arg_t *ALL, char **tab)
 {
-    int fd;
     char *str;
-    char **value = parser_save();
     
     str = "cheese ham pepper olive pasta onion dough tomato";
     ALL->ingredient = my_str_to_word_array(str);
-    put_lists(ALL, ALL->ingredient);
-    return 0;
+    put_lists(ALL, tab);
 }
