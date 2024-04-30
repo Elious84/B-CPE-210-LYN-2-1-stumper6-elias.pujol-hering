@@ -47,11 +47,11 @@ static int *pizza(int *tab_pizza)
     return tab_pizza;
 }
 
-int my_pizza(arg_t *ALL, char **tab)
+int my_pizza(arg_t *ALL)
 {
     list_t *headcpy = NULL;
     int ingrediant = 0;
-    int *tab_pizza;
+    int *tab_pizza = malloc(sizeof(int) * 50);
 
     tab_pizza = pizza(tab_pizza);
     test_ingrediant(tab_pizza, ALL, 1);
@@ -81,11 +81,11 @@ static int *pasta(int *tab_pasta)
     return tab_pasta;
 }
 
-int my_pasta(arg_t *ALL, char **tab)
+int my_pasta(arg_t *ALL)
 {
     list_t *headcpy = NULL;
     int ingrediant = 0;
-    int *tab_pasta;
+    int *tab_pasta = malloc(sizeof(int) * 50);
 
     tab_pasta = pasta(tab_pasta);
     test_ingrediant(tab_pasta, ALL, 2);
@@ -104,10 +104,10 @@ int my_pasta(arg_t *ALL, char **tab)
 int make(arg_t *ALL, char **tab)
 {
     if (my_strcomp(tab[1], "pizza") == 0) {
-        return my_pizza(ALL, tab);
+        return my_pizza(ALL);
     }
     if (my_strcomp(tab[1], "pasta") == 0) {
-        return my_pasta(ALL, tab);
+        return my_pasta(ALL);
     }
     printf("\'%s\': meal unknown\n", tab[1]);
     return 0;
