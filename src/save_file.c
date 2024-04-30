@@ -23,5 +23,7 @@ int save_file(arg_t *ALL)
     read(fd, data, sb.st_size);
     tab = my_str_to_arr(data, '\n');
     initialize_save(ALL, tab);
+    free(tab);
+    free(data);
     return 0;
 }
